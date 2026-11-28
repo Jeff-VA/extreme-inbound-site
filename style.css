@@ -1,0 +1,82 @@
+/* The Extreme Inbound site: night sky and snow, like the game's menus. */
+:root {
+  --bg: #0b1522;
+  --panel: #132131;
+  --ink: #eef3f8;
+  --muted: #9fb2c6;
+  --ice: #8fd0ff;
+  --blue: #3d9bff;
+  --gold: #ffd36b;
+  --line: #24374d;
+  --side: max(18px, env(safe-area-inset-left));
+  --side-r: max(18px, env(safe-area-inset-right));
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Avenir Next", "Segoe UI", system-ui, sans-serif;
+}
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px var(--side-r) 56px var(--side);
+}
+nav { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 26px; font-size: 0.92rem; }
+nav a { color: var(--ice); text-decoration: none; }
+nav a:first-child { flex-basis: 100%; color: var(--ink); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 2px; }
+nav a:hover, nav a:focus-visible { text-decoration: underline; }
+h1, h2, h3 { line-height: 1.2; }
+h1 { font-size: clamp(1.85rem, 7.5vw, 2.6rem); font-weight: 800; letter-spacing: -0.01em; margin: 0 0 10px; }
+h2 { font-size: 1.32rem; font-weight: 750; margin: 40px 0 10px; }
+h3 { font-size: 1.05rem; font-weight: 700; margin: 26px 0 6px; }
+h3 span { color: var(--muted); font-weight: 500; font-size: 0.9rem; margin-left: 6px; }
+p { margin: 0 0 14px; }
+a { color: var(--ice); }
+b { font-weight: 700; color: var(--ink); }
+.kicker { margin: 0 0 6px; color: var(--gold); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.lede { color: var(--muted); font-size: 1.08rem; }
+
+figure { margin: 16px 0 24px; }
+figure img, figure video { display: block; width: 100%; height: auto; border-radius: 10px; background: #000; }
+figure a { display: block; }
+figcaption { color: var(--muted); font-size: 0.88rem; margin-top: 8px; }
+video { aspect-ratio: 16 / 9; object-fit: cover; }
+/* the hero runs edge to edge on a phone */
+.hero { margin: 18px calc(-1 * var(--side-r)) 26px calc(-1 * var(--side)); }
+.hero video { border-radius: 0; }
+.hero figcaption { padding: 0 var(--side-r) 0 var(--side); }
+@media (min-width: 800px) {
+  .hero { margin: 18px 0 28px; }
+  .hero video { border-radius: 12px; }
+  .hero figcaption { padding: 0; }
+}
+
+table.runs { width: 100%; border-collapse: collapse; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+table.runs th { text-align: left; color: var(--muted); font-weight: 600; font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 4px; border-bottom: 1px solid var(--line); }
+table.runs td { padding: 7px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.runs .num { text-align: right; white-space: nowrap; width: 5.5em; }
+table.runs td small { display: block; color: var(--muted); font-size: 0.82rem; margin: 2px 0 0 1.9em; }
+.n { display: inline-block; min-width: 1.9em; color: var(--muted); }
+.note { color: var(--muted); font-size: 0.9rem; }
+
+.ask { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px 6px; }
+.ask ul { margin: 0 0 14px; padding-left: 1.2em; }
+.ask li { margin-bottom: 6px; }
+.disclaimer { color: var(--muted); font-size: 0.95rem; margin-top: 26px; }
+
+.mountains { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+@media (min-width: 620px) { .mountains { grid-template-columns: 1fr 1fr; } }
+.mountains a { display: block; height: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; color: var(--ink); text-decoration: none; }
+.mountains a:hover, .mountains a:focus-visible { border-color: var(--blue); }
+.mountains img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }
+.mountains .t { display: block; padding: 10px 14px 12px; }
+.mountains .t b { display: block; font-size: 1.1rem; }
+.mountains .t span { color: var(--muted); font-size: 0.9rem; }
+
+footer { margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.78rem; line-height: 1.5; }
+footer p { margin: 0 0 8px; }
+footer a { color: var(--muted); }
